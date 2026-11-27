@@ -33,6 +33,11 @@ class Spielfeld:
             [0, 0, 0, 0, 0, 0, 0, 0],
 
         ] # Schachbrett
+        self.captured_figures = {
+            "white": [],
+            "black": []
+        }
+
 
     def print_board(self):
         print("      A | B | C | D | E | F | G | H")   
@@ -67,10 +72,24 @@ class Spielfeld:
             print("Ungültiger Zug!")
             return False
 
+
+        target_figure = self.felder[end_row][end_col]
+        if target_figure != 0 and target_figure.color != figure.color:
+            self.captured_figures[target_figure.color].append(target_figure.name)
+            print(f"{target_figure.name} wurde geschlagen!")
+
         self.felder[start_row][start_col] = 0
         self.felder[end_row][end_col] = figure
 
         figure.position = end_pos
+
+        return True
+
+    def print_captured_figures(self):
+        print("Erfasste Figuren:")
+        for color, figures in self.captured_figures.items():
+            print(f"{color.capitalize()}: {', '.join(figures) if figures else 'Keine'}")
+
 
 
         
@@ -349,6 +368,7 @@ def game():
         print(f"{current_player} ist am Zug!")
         
         isValidMove = brett.move_figure(start_pos, end_pos)
+        brett.print_captured_figures()
 
         if isValidMove is None:
             print("Ungültiger Zug. Bitte versuche es erneut.")
