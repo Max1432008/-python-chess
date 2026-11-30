@@ -72,6 +72,10 @@
     translateX 0.3s ease;
 }
 
+.square.possible-move {
+  background-color: var(--color-pink);
+}
+
 /* Optional: Add a subtle hover effect for better user experience 
 .square.selected::before {
   content: "";
