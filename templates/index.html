@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/chessboard.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>    <!-- Logo -->
+      <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Hauptnavigation">
+
+    <a class="brand" href="/">
+      <img
+        src="/static/images/bb.svg"
+        alt=""
+      />
+      <span>chess<span class="brand-dot">.</span></span>
+    </a>
+
+    <!-- Hauptnavigation -->
+    <ul class="nav-links nav-links-main">
+      <li><a class="nav-link active" href="/">Home</a></li>
+      <li><a class="nav-link" href="/about">About</a></li>
+      <li><a class="nav-link" href="/contact">Contact</a></li>
+    </ul>
+
+    <!-- Accountnavigation -->
+    <ul class="nav-links nav-links-account">
+      <li><a class="nav-link" href="/login">Login</a></li>
+      <li><a class="signup-link" href="/signup">Sign up</a></li>
+      <li><a class="nav-link" href="/profile">Profile</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<main>
+  <button id="toggle-3d" class="toggle-3d">Toggle 3D</button>
+  <!-- Hier kommt später dein Schachbereich hin. -->
+   <div class="chess-container">
+     <div class="chessboard"></div>
+   </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+  </body>
+</html>
